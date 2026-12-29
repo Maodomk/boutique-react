@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+# boutique-react
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-boutique en React et TypeScript : catalogue, recherche, filtre par catégorie et panier avec total.
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    npm install
+    npm run dev
 
-## React Compiler
+## Comparaison avec l'atelier 1
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Combien de fois écriviez-vous `afficherPanier()` ou `afficherCatalogue()` dans l'atelier 1 ? Et dans l'atelier 2 ?**
+Dans l'atelier 1, il fallait appeler `afficherPanier()` après chaque modification du panier (ajout, retrait, démarrage) et réafficher le catalogue à chaque frappe ou changement de catégorie. Dans l'atelier 2, jamais : React réaffiche tout seul quand l'état change.
 
-## Expanding the Oxlint configuration
+**Quels fichiers sont identiques dans les deux ateliers ? Pourquoi ?**
+`types.ts`, `catalogue.ts`, `outils.ts` et `panier.ts`. Ils contiennent des données et des calculs en TypeScript pur, sans `document`, donc ils fonctionnent avec React sans changement. Seul l'affichage est réécrit.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+**Un avantage de React que vous avez ressenti, et une difficulté.**
+Avantage : plus besoin de penser à réafficher, le compteur, le total et le catalogue suivent l'état automatiquement. Difficulté : faire passer les fonctions de `App` jusqu'au bouton à travers les props (`App` → `Catalogue` → `CarteProduit`).
